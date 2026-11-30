@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syndo Store — SyndoTech Malaysia Online Direct Flagship</title>
   <meta name="description" content="SyndoTech Malaysia official online direct store. 4K Zero-Bonding Interactive Smart Boards, 32-inch Rotating Stand TV, and Smart Pharmacy Dispensing Solutions." />
   <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
@@ -21,7 +21,7 @@
             },
             studio: {
               light: '#F5F5F7',
-              card: '#F7F7F8',
+              card: '#FBFBFD',
               border: '#D2D2D7',
             },
             linkblue: '#0066CC',
@@ -41,18 +41,18 @@
       --bg-card: #FFFFFF;
       --text-main: #1D1D1F;
       --text-muted: #6E6E73;
-      --border-subtle: #E5E5EA;
-      --nav-bg: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.82);
     }
     html.dark {
       color-scheme: dark;
-      --bg-page: #0A0A0C;
-      --bg-alt: #14151C;
-      --bg-card: #191B24;
+      --bg-page: #000000;
+      --bg-alt: #0B0C10;
+      --bg-card: #14151B;
       --text-main: #F5F5F7;
       --text-muted: #A1A1A6;
-      --border-subtle: #2C2D3A;
-      --nav-bg: rgba(10, 10, 12, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --nav-bg: rgba(12, 12, 16, 0.82);
     }
     body {
       background-color: var(--bg-page);
@@ -61,9 +61,9 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
-    .headline-tight { letter-spacing: -0.03em; }
+    .headline-tight { letter-spacing: -0.035em; }
     .subhead-tight { letter-spacing: -0.015em; }
 
     .nav-frosted {
@@ -71,26 +71,37 @@
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Ambient Studio Spotlight */
+    .studio-glow-light {
+      background: radial-gradient(ellipse 75% 55% at 50% 45%, rgba(0, 119, 237, 0.09) 0%, rgba(0, 194, 255, 0.04) 45%, transparent 75%);
+    }
+    html.dark .studio-glow-light {
+      background: radial-gradient(ellipse 75% 55% at 50% 45%, rgba(0, 119, 237, 0.22) 0%, rgba(0, 194, 255, 0.08) 45%, transparent 75%);
+    }
+
+    /* Premium Aurora OS Wallpaper */
+    .syndo-aurora {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 212, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(99, 102, 241, 0.65) 0%, transparent 50%),
+        radial-gradient(circle at 55% 88%, rgba(14, 165, 233, 0.55) 0%, transparent 52%),
+        linear-gradient(135deg, #06132b 0%, #0b2956 48%, #071936 100%);
     }
 
     /* Realistic 65" Board Hardware Finish */
     .board-bezel {
-      background: linear-gradient(160deg, #2b2d30 0%, #17181a 45%, #0e0f11 100%);
+      background: linear-gradient(160deg, #32343a 0%, #18191c 45%, #0b0c0e 100%);
       box-shadow:
-        0 28px 60px -18px rgba(0, 0, 0, 0.35),
-        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-        0 2px 4px rgba(0, 0, 0, 0.5);
+        0 35px 80px -20px rgba(0, 0, 0, 0.42),
+        0 10px 25px -10px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset;
     }
     .glass-sheen {
-      background: linear-gradient(125deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 32%, rgba(255,255,255,0) 55%);
+      background: linear-gradient(120deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 28%, rgba(255,255,255,0) 52%);
       pointer-events: none;
-    }
-    .syndo-wallpaper {
-      background:
-        radial-gradient(ellipse 140% 55% at 50% 108%, #9b7a45 0%, #876632 45%, transparent 46%),
-        radial-gradient(ellipse 130% 48% at 20% 102%, #b59155 0%, #9b7a45 44%, transparent 45%),
-        linear-gradient(180deg, #1b9bf0 0%, #4ec0ff 56%, #74d0ff 100%);
     }
 
     /* 32" Stand TV Physical Pivot + Gyroscope Counter-Rotation */
@@ -104,17 +115,23 @@
       z-index: 10;
       margin: 0 auto;
     }
+    @media (min-width: 640px) {
+      .stand-pivot-stage {
+        width: 360px;
+        height: 360px;
+      }
+    }
     .stand-chassis {
       width: 300px;
-      height: 188px;
+      height: 186px;
       border-radius: 16px;
       padding: 8px 8px 20px 8px;
-      background: linear-gradient(145deg, #ffffff 0%, #f1f2f5 55%, #e2e4e9 100%);
+      background: linear-gradient(145deg, #ffffff 0%, #f3f4f7 55%, #e2e4ea 100%);
       box-shadow:
-        0 22px 44px -10px rgba(0, 0, 0, 0.18),
-        0 4px 10px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(255, 255, 255, 0.95) inset,
-        0 0 0 1.5px rgba(0, 0, 0, 0.08);
+        0 26px 52px -12px rgba(0, 0, 0, 0.22),
+        0 6px 14px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.98) inset,
+        0 0 0 1.5px rgba(0, 0, 0, 0.09);
       transform-origin: center center;
       transform: rotate(0deg);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
@@ -122,29 +139,41 @@
       display: flex;
       flex-direction: column;
     }
+    @media (min-width: 640px) {
+      .stand-chassis {
+        width: 336px;
+        height: 208px;
+      }
+    }
     .stand-chassis.is-portrait {
       transform: rotate(-90deg);
       box-shadow:
-        -22px 0 44px -10px rgba(0, 0, 0, 0.18),
-        -4px 0 10px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(255, 255, 255, 0.95) inset,
-        0 0 0 1.5px rgba(0, 0, 0, 0.08);
+        -26px 0 52px -12px rgba(0, 0, 0, 0.22),
+        -6px 0 14px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.98) inset,
+        0 0 0 1.5px rgba(0, 0, 0, 0.09);
     }
     .stand-glass-cutout {
       width: 284px;
-      height: 160px;
-      border-radius: 9px;
-      background: #0e1013;
+      height: 158px;
+      border-radius: 10px;
+      background: #0a0b0e;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .stand-glass-cutout {
+        width: 320px;
+        height: 180px;
+      }
     }
     .stand-gyro-ui {
       position: absolute;
       top: 50%;
       left: 50%;
       width: 284px;
-      height: 160px;
+      height: 158px;
       transform: translate(-50%, -50%) rotate(0deg);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -152,39 +181,81 @@
       overflow: hidden;
     }
     .stand-chassis.is-portrait .stand-gyro-ui {
-      width: 160px;
+      width: 158px;
       height: 284px;
       transform: translate(-50%, -50%) rotate(90deg);
     }
+    @media (min-width: 640px) {
+      .stand-gyro-ui {
+        width: 320px;
+        height: 180px;
+      }
+      .stand-chassis.is-portrait .stand-gyro-ui {
+        width: 180px;
+        height: 320px;
+      }
+    }
     .stand-chin-brand {
-      height: 16px;
+      height: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 2px;
+      padding-top: 3px;
       flex-shrink: 0;
     }
     .stand-pole {
-      background: linear-gradient(90deg, #cfd2d8 0%, #f5f6f8 32%, #ffffff 50%, #e1e3e8 78%, #bfc3ca 100%);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      background: linear-gradient(90deg, #c6c9d0 0%, #f5f6f8 30%, #ffffff 50%, #dfe1e7 78%, #b8bcc4 100%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
     }
     .stand-base-top {
-      background: radial-gradient(ellipse at 45% 35%, #ffffff 0%, #f0f1f4 65%, #dcdfe5 100%);
+      background: radial-gradient(ellipse at 45% 32%, #ffffff 0%, #eff0f4 62%, #d8dbe2 100%);
       box-shadow:
-        0 14px 28px -6px rgba(0, 0, 0, 0.16),
-        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 18px 34px -8px rgba(0, 0, 0, 0.25),
+        0 3px 6px rgba(0, 0, 0, 0.1),
         0 1px 0 rgba(255, 255, 255, 0.95) inset;
+    }
+    .floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.22) 0%, transparent 72%);
+    }
+    html.dark .floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 119, 237, 0.18) 0%, transparent 72%);
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.1);
+    }
+    html.dark .bento-card:hover {
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .option-card {
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-card);
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
     .option-card:hover { border-color: #86868B; }
     .option-card.selected {
       border: 2px solid #0066CC;
-      background-color: rgba(0, 102, 204, 0.04);
+      background-color: rgba(0, 102, 204, 0.05);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .seg-pill.active {
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    html.dark .seg-pill.active {
+      background-color: #2C2D35;
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
     }
 
     .draw-canvas {
@@ -217,7 +288,7 @@
   <!-- ==================== 1. STICKY 52px FROSTED NAVBAR ==================== -->
   <header class="sticky top-0 z-40 h-[52px] nav-frosted">
     <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2 shrink-0 focus:outline-none" aria-label="Syndo Store Malaysia">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus:outline-none" aria-label="Syndo Store Malaysia">
         <svg width="100" height="26" viewBox="0 0 165 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-[22px] w-auto">
           <defs>
             <linearGradient id="syndoSGradLight" x1="2" y1="4" x2="34" y2="38" gradientUnits="userSpaceOnUse">
@@ -229,7 +300,7 @@
           <path d="M29.5 5H15.5C9.4 5 5 8.9 5 14.3C5 19.6 9.3 22.5 15.6 23.6L22.5 24.7C25.3 25.2 26.8 26.4 26.8 28.5C26.8 30.8 24.7 32.3 21.2 32.3H6.8L4 38.8H22C29.1 38.8 34.2 34.7 34.2 28.7C34.2 23.1 30.1 20.1 23.2 18.9L16.3 17.8C13.7 17.3 12.5 16.2 12.5 14.4C12.5 12.3 14.4 11.2 17.4 11.2H32.2L29.5 5Z" fill="url(#syndoSGradLight)"/>
           <text x="39" y="32" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-weight="700" font-size="30" letter-spacing="-0.03em">yndo</text>
         </svg>
-        <span class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.08em] uppercase px-2 py-0.5 rounded-full bg-studio-light dark:bg-white/10 text-ink-secondary dark:text-neutral-300">Malaysia Online Direct</span>
+        <span class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.08em] uppercase px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/10 text-ink-secondary dark:text-neutral-300">Malaysia Direct</span>
       </a>
 
       <!-- Desktop Nav Links -->
@@ -239,22 +310,19 @@
         <a href="#hero-dispensing" class="hover:text-ink-primary dark:hover:text-white transition-colors" data-i18n="nav_dispensing">Smart Dispensing</a>
         <a href="#real-proof" class="hover:text-ink-primary dark:hover:text-white transition-colors" data-i18n="nav_proof">Real Proof</a>
         <a href="#specs-compare" class="hover:text-ink-primary dark:hover:text-white transition-colors" data-i18n="nav_specs">Tech Specs</a>
-        <a href="#shop-config" class="hover:text-ink-primary dark:hover:text-white transition-colors" data-i18n="nav_store">Store</a>
+        <a href="#shop-config" class="hover:text-ink-primary dark:hover:text-white transition-colors font-medium text-linkblue" data-i18n="nav_store">Buy Direct</a>
       </nav>
 
       <!-- Right Utility Actions -->
-      <div class="flex items-center gap-3">
-        <!-- Theme Toggle (Light / Dark) -->
-        <button id="themeToggleBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[15px] border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 transition-colors" aria-label="Toggle Light and Dark Mode">
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggleBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[14px] border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/10 text-neutral-800 dark:text-neutral-200 hover:bg-black/[0.07] dark:hover:bg-white/20 transition-colors" aria-label="Toggle Light and Dark Mode">
           <span id="themeIcon">🌙</span>
         </button>
 
-        <!-- Language Switcher -->
-        <button id="langToggleBtn" type="button" class="text-[12px] font-medium px-2.5 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-neutral-500 text-ink-secondary dark:text-neutral-300 transition-colors">
+        <button id="langToggleBtn" type="button" class="text-[12px] font-medium px-3 py-1 rounded-full border border-black/10 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 text-ink-secondary dark:text-neutral-200 transition-colors">
           <span id="langCurrentLabel">中文</span>
         </button>
 
-        <!-- Shopping Bag Trigger -->
         <button id="bagOpenBtn" type="button" class="relative p-1.5 text-ink-primary dark:text-white hover:opacity-75 transition-opacity" aria-label="Shopping Bag">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
@@ -266,100 +334,109 @@
   </header>
 
   <!-- ==================== 2. ONLINE DIRECT ANNOUNCEMENT RIBBON ==================== -->
-  <div class="bg-studio-light dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 py-2 px-4 text-center text-[12px] sm:text-[13px] text-ink-secondary dark:text-neutral-300 transition-colors">
-    <span data-i18n="ribbon_text">Malaysia Online Direct Flagship &bull; Door-to-Door Nationwide Delivery &bull; Scheduled On-Site Installation</span>
-    <a href="#shop-config" class="text-linkblue hover:underline ml-1.5 font-medium whitespace-nowrap" data-i18n="ribbon_link">Order Online Direct &rsaquo;</a>
+  <div id="top" class="bg-studio-light dark:bg-neutral-900/90 border-b border-black/[0.06] dark:border-white/[0.08] py-2 px-4 text-center text-[12px] text-ink-secondary dark:text-neutral-300 transition-colors">
+    <span data-i18n="ribbon_text">Official Malaysia Direct Store &bull; Door-to-Door Nationwide Delivery &bull; LHDN e-Invoice &amp; 0% Installment Ready</span>
+    <a href="#shop-config" class="text-linkblue hover:underline ml-1.5 font-medium whitespace-nowrap" data-i18n="ribbon_link">Configure &amp; Buy &rsaquo;</a>
   </div>
 
   <!-- ==================== 3. HERO 1: SYNDO INTERACTIVE BOARD (65" / 75" / 86") ==================== -->
-  <section id="hero-board" class="bg-studio-light dark:bg-neutral-950 pt-10 sm:pt-16 pb-14 sm:pb-20 px-4 sm:px-6 overflow-hidden transition-colors">
-    <div class="max-w-[1040px] mx-auto text-center">
-      <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-secondary dark:text-neutral-400 mb-2" data-i18n="eyebrow_board">65" &bull; 75" &bull; 86" 4K UHD &bull; ONLINE DIRECT</p>
-      <h1 class="text-[32px] sm:text-[50px] lg:text-[58px] font-semibold text-ink-primary dark:text-white leading-[1.1] headline-tight" data-i18n="h1_board">
+  <section id="hero-board" class="relative bg-studio-light dark:bg-[#050608] pt-10 sm:pt-16 pb-14 sm:pb-20 px-4 sm:px-6 overflow-hidden transition-colors">
+    <div class="studio-glow-light absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-[1040px] mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.06] dark:border-white/[0.1] text-[11px] font-semibold tracking-[0.1em] uppercase text-ink-secondary dark:text-neutral-300 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span data-i18n="eyebrow_board">65" &bull; 75" &bull; 86" 4K UHD &bull; ONLINE DIRECT</span>
+      </div>
+
+      <h1 class="text-[32px] sm:text-[52px] lg:text-[60px] font-semibold text-ink-primary dark:text-white leading-[1.06] headline-tight" data-i18n="h1_board">
         Syndo Interactive Board
       </h1>
-      <p class="mt-2.5 text-[16px] sm:text-[20px] text-ink-secondary dark:text-neutral-400 font-normal max-w-[680px] mx-auto leading-snug subhead-tight" data-i18n="sub_board">
-        4K Zero-Bonding Touch Display. Powered by Android 14.
+      <p class="mt-3 text-[16px] sm:text-[21px] text-ink-secondary dark:text-neutral-400 font-normal max-w-[660px] mx-auto leading-snug subhead-tight" data-i18n="sub_board">
+        Zero-Bonding 4K Touch Display. Powered by Android 14 &amp; Intel OPS.
       </p>
       <p class="mt-3 text-[14px] sm:text-[15px] text-ink-primary dark:text-neutral-200 font-medium" data-i18n="price_board">
         From RM 5,999 (Online Direct) &bull; or RM 499.92/mo. for 12 mos.
       </p>
 
       <div class="mt-5 flex items-center justify-center gap-5">
-        <a href="#shop-config" class="px-6 py-2.5 rounded-full bg-ink-primary dark:bg-white text-white dark:text-ink-primary hover:opacity-90 text-[14px] sm:text-[15px] font-medium transition-all" data-i18n="btn_buy">
-          Configure & Buy
+        <a href="#shop-config" onclick="quickSelectProd('board-65')" class="px-6 py-2.5 rounded-full bg-linkblue hover:bg-[#0055b3] text-white text-[14px] sm:text-[15px] font-medium shadow-sm transition-all" data-i18n="btn_buy">
+          Configure &amp; Buy
         </a>
         <a href="#specs-compare" class="text-[15px] text-linkblue hover:underline font-normal" data-i18n="compare_specs">
           Compare specs &rsaquo;
         </a>
       </div>
 
+      <!-- APPLE-STYLE SEGMENTED MODE SWITCHER -->
+      <div class="mt-8 inline-flex flex-wrap justify-center p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] border border-black/[0.05] dark:border-white/[0.08] gap-1" id="boardModePills">
+        <button type="button" onclick="switchBoardScreen('android', this)" class="seg-pill active px-3.5 py-1.5 rounded-full text-[11px] sm:text-[12px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="pill_android">Android 14 OS</button>
+        <button type="button" onclick="switchBoardScreen('whiteboard', this)" class="seg-pill px-3.5 py-1.5 rounded-full text-[11px] sm:text-[12px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="pill_wb">Whiteboard</button>
+        <button type="button" onclick="switchBoardScreen('ops', this)" class="seg-pill px-3.5 py-1.5 rounded-full text-[11px] sm:text-[12px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="pill_ops">Windows 11 OPS</button>
+        <button type="button" onclick="switchBoardScreen('real', this)" class="seg-pill px-3.5 py-1.5 rounded-full text-[11px] sm:text-[12px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="pill_real">Boardroom Photo</button>
+      </div>
+
       <!-- REALISTIC 65" HARDWARE UNIT + LIVE INTERACTIVE DUAL-OS DISPLAY -->
-      <div class="mt-8 sm:mt-12 max-w-[760px] mx-auto select-none">
+      <div class="mt-5 max-w-[780px] mx-auto select-none">
         <!-- Top-Center 48MP AI Camera Bar -->
-        <div class="mx-auto w-[90px] sm:w-[110px] h-[12px] sm:h-[15px] rounded-t-lg bg-gradient-to-b from-[#2f3136] to-[#1a1b1e] flex items-center justify-center gap-2 border-x border-t border-white/10 shadow-sm">
+        <div class="mx-auto w-[96px] sm:w-[120px] h-[13px] sm:h-[16px] rounded-t-lg bg-gradient-to-b from-[#34363c] to-[#1a1b1f] flex items-center justify-center gap-2 border-x border-t border-white/15 shadow-sm">
           <span class="w-1 h-1 rounded-full bg-neutral-500"></span>
           <span class="w-1 h-1 rounded-full bg-neutral-500"></span>
-          <span class="w-2 h-2 rounded-full bg-[#090a0c] ring-1 ring-neutral-500 flex items-center justify-center">
-            <span class="w-1 h-1 rounded-full bg-[#0077ED]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#090a0c] ring-1 ring-neutral-500 flex items-center justify-center">
+            <span class="w-1 h-1 rounded-full bg-[#00A3FF] shadow-[0_0_6px_#00A3FF]"></span>
           </span>
           <span class="w-1 h-1 rounded-full bg-neutral-500"></span>
           <span class="w-1 h-1 rounded-full bg-neutral-500"></span>
         </div>
 
         <!-- Brushed Matte-Black Aluminum Bezel -->
-        <div class="board-bezel rounded-[12px] sm:rounded-[14px] p-[8px] sm:p-[12px] pb-0 relative">
+        <div class="board-bezel rounded-[12px] sm:rounded-[16px] p-[8px] sm:p-[12px] pb-0 relative">
           <div class="relative w-full aspect-[16/9] bg-black rounded-[4px] overflow-hidden text-left">
-            <div class="glass-sheen absolute inset-0 z-20 pointer-events-none"></div>
+            <div class="glass-sheen absolute inset-0 z-20"></div>
 
             <!-- MODE 1: POWERED BY ANDROID 14 HOME -->
-            <div id="boardModeAndroid" class="absolute inset-0 syndo-wallpaper flex flex-col justify-between p-3 sm:p-5 text-white">
-              <div class="flex items-center justify-between text-[8px] sm:text-[10px] font-medium text-white/90">
-                <span>AP: SyndoBoard_5G (192.168.1.108)</span>
+            <div id="boardModeAndroid" class="absolute inset-0 syndo-aurora flex flex-col justify-between p-3 sm:p-6 text-white">
+              <div class="flex items-center justify-between text-[8px] sm:text-[10.5px] font-medium text-white/85">
                 <div class="flex items-center gap-2">
-                  <span>Powered by Android 14</span>
-                  <span>&bull;</span>
-                  <span>Wi-Fi 6</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">AP: SyndoBoard_5G</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="hidden sm:inline">48MP AI Cam Active</span>
+                  <span class="hidden sm:inline">&bull;</span>
+                  <span>Android 14 &bull; Wi-Fi 6</span>
                 </div>
               </div>
 
               <div class="my-auto flex flex-col items-center text-center w-full">
-                <div id="boardClock" class="text-[26px] sm:text-[40px] font-light tracking-tight leading-none drop-shadow-sm">04:33</div>
-                <div class="text-[8px] sm:text-[10px] text-white/90 mt-1">26-11-2026 &nbsp; PM &nbsp; Thursday</div>
+                <div id="boardClock" class="text-[28px] sm:text-[46px] font-extralight tracking-tight leading-none drop-shadow">04:33</div>
+                <div class="text-[8px] sm:text-[11px] text-white/80 mt-1 tracking-wide">Thursday &bull; Corporate Meeting Mode</div>
 
-                <div class="mt-2 w-[160px] sm:w-[220px] h-[20px] sm:h-[24px] rounded-full bg-black/25 backdrop-blur-md border border-white/15 px-3 flex items-center justify-between text-[8px] sm:text-[10px] text-white/80">
-                  <span>Search files, web, notes...</span>
+                <div class="mt-2.5 sm:mt-3.5 w-[170px] sm:w-[240px] h-[22px] sm:h-[26px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 px-3 flex items-center justify-between text-[8px] sm:text-[10px] text-white/85">
+                  <span>Search files, whiteboard, apps...</span>
                   <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 </div>
 
-                <!-- Clean Proportional SVG Icons -->
-                <div class="mt-2.5 sm:mt-4 flex items-center justify-center gap-3 sm:gap-5">
+                <!-- Glassmorphic App Dock -->
+                <div class="mt-3 sm:mt-5 px-3 sm:px-5 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center gap-3 sm:gap-5 shadow-lg">
                   <button type="button" onclick="switchBoardScreen('whiteboard')" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <div class="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow group-hover:scale-105 transition-transform">
-                      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <div class="w-[28px] sm:w-[34px] h-[28px] sm:h-[34px] rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow group-hover:scale-110 transition-transform">
+                      <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     </div>
-                    <span class="text-[7.5px] sm:text-[9px] font-medium drop-shadow">Whiteboard</span>
-                  </button>
-
-                  <button type="button" onclick="switchBoardScreen('android')" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <div class="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center shadow group-hover:scale-105 transition-transform">
-                      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/></svg>
-                    </div>
-                    <span class="text-[7.5px] sm:text-[9px] font-medium drop-shadow">Wireless Cast</span>
+                    <span class="text-[7px] sm:text-[9px] font-medium">Whiteboard</span>
                   </button>
 
                   <button type="button" onclick="switchBoardScreen('ops')" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <div class="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow group-hover:scale-105 transition-transform">
-                      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                    <div class="w-[28px] sm:w-[34px] h-[28px] sm:h-[34px] rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow group-hover:scale-110 transition-transform">
+                      <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
                     </div>
-                    <span class="text-[7.5px] sm:text-[9px] font-medium drop-shadow">Windows OPS</span>
+                    <span class="text-[7px] sm:text-[9px] font-medium">Win 11 OPS</span>
                   </button>
 
                   <button type="button" onclick="switchBoardScreen('real')" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <div class="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow group-hover:scale-105 transition-transform">
-                      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    <div class="w-[28px] sm:w-[34px] h-[28px] sm:h-[34px] rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow group-hover:scale-110 transition-transform">
+                      <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
                     </div>
-                    <span class="text-[7.5px] sm:text-[9px] font-medium drop-shadow">Room View</span>
+                    <span class="text-[7px] sm:text-[9px] font-medium">Room Photo</span>
                   </button>
                 </div>
               </div>
@@ -367,10 +444,10 @@
 
             <!-- MODE 2: INTERACTIVE WHITEBOARD CANVAS -->
             <div id="boardModeWhiteboard" class="hidden absolute inset-0 bg-white flex flex-col">
-              <div class="h-8 bg-neutral-100 border-b border-neutral-300 px-3 flex items-center justify-between text-[10px] text-neutral-700">
-                <span class="font-semibold">Syndo Whiteboard Canvas</span>
+              <div class="h-8 sm:h-9 bg-neutral-100 border-b border-neutral-200 px-3 flex items-center justify-between text-[10px] text-neutral-700">
+                <span class="font-semibold">Syndo Zero-Latency Whiteboard</span>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="setCanvasColor('#000000')" class="w-3.5 h-3.5 rounded-full bg-black ring-1 ring-neutral-400"></button>
+                  <button type="button" onclick="setCanvasColor('#1D1D1F')" class="w-3.5 h-3.5 rounded-full bg-[#1D1D1F] ring-1 ring-neutral-400"></button>
                   <button type="button" onclick="setCanvasColor('#0077ED')" class="w-3.5 h-3.5 rounded-full bg-[#0077ED] ring-1 ring-neutral-400"></button>
                   <button type="button" onclick="setCanvasColor('#FF3B30')" class="w-3.5 h-3.5 rounded-full bg-[#FF3B30] ring-1 ring-neutral-400"></button>
                   <button type="button" onclick="clearCanvas()" class="px-2 py-0.5 rounded bg-neutral-200 text-neutral-700 font-medium">Clear</button>
@@ -381,255 +458,303 @@
             </div>
 
             <!-- MODE 3: WINDOWS OPS DUAL-BOOT -->
-            <div id="boardModeOps" class="hidden absolute inset-0 bg-[#004275] flex flex-col justify-between p-4 text-white">
-              <div class="flex justify-between items-center text-[10px] opacity-80">
-                <span>Windows 11 Enterprise (Intel Core OPS)</span>
-                <button type="button" onclick="switchBoardScreen('android')" class="px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 text-white">Back to Android</button>
+            <div id="boardModeOps" class="hidden absolute inset-0 bg-gradient-to-br from-[#003366] via-[#004c99] to-[#002244] flex flex-col justify-between p-4 text-white">
+              <div class="flex justify-between items-center text-[9px] sm:text-[10px] opacity-85">
+                <span class="font-medium">Windows 11 Pro &bull; Intel Core i5 / i7 OPS</span>
+                <button type="button" onclick="switchBoardScreen('android')" class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white">Switch to Android 14</button>
               </div>
               <div class="text-center my-auto">
-                <div class="text-[20px] font-semibold mb-1">Microsoft Teams & Zoom Native</div>
-                <div class="text-[11px] opacity-80">One-touch 48MP AI Auto-framing Camera & 8-Mic Array</div>
+                <div class="text-[18px] sm:text-[26px] font-semibold tracking-tight mb-1">Microsoft Teams &amp; Zoom Rooms</div>
+                <div class="text-[10px] sm:text-[12px] opacity-80">Full Desktop Power inside the Display Frame. Zero external cables.</div>
               </div>
-              <div class="h-6 bg-black/40 rounded flex items-center px-3 justify-between text-[9px]">
-                <div class="flex items-center gap-2">
+              <div class="h-7 bg-black/40 backdrop-blur-md rounded-lg flex items-center px-3 justify-between text-[9px]">
+                <div class="flex items-center gap-3">
                   <span>🪟 Start</span>
-                  <span>📁 Explorer</span>
+                  <span>📁 Files</span>
                   <span>🌐 Edge</span>
                 </div>
-                <span>100% Battery / OPS Docked</span>
+                <span>OPS Docked &bull; 16GB / 512GB</span>
               </div>
             </div>
 
             <!-- MODE 4: REAL INSTALLATION PHOTO -->
             <div id="boardModeReal" class="hidden absolute inset-0 bg-neutral-900">
               <img src="assets/53778.jpg" alt="Syndo 75 inch interactive board corporate installation" class="w-full h-full object-cover" />
-              <button type="button" onclick="switchBoardScreen('android')" class="absolute top-2 right-2 px-2 py-1 rounded bg-black/60 text-white text-[9px] backdrop-blur-sm">Exit Photo</button>
+              <div class="absolute bottom-2.5 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-[10px] font-medium">
+                Live Corporate Boardroom Installation &bull; Malaysia
+              </div>
+              <button type="button" onclick="switchBoardScreen('android')" class="absolute top-2.5 right-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] backdrop-blur-md hover:bg-black/80">Exit Photo</button>
             </div>
           </div>
 
           <!-- Bottom Chin Badge -->
-          <div class="h-5 flex items-center justify-center">
-            <span class="text-[8px] font-bold tracking-[0.2em] text-white/50 uppercase">SYNDO</span>
+          <div class="h-5 sm:h-6 flex items-center justify-center">
+            <span class="text-[8px] font-bold tracking-[0.24em] text-white/55 uppercase">SYNDO</span>
           </div>
         </div>
+      </div>
 
-        <!-- Mode Selector Switcher Pills (Horizontal, not vertical) -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onclick="switchBoardScreen('android')" class="px-3 py-1 rounded-full text-[11px] font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-ink-primary dark:text-neutral-200 shadow-sm hover:border-linkblue">
-            Android 14 UI
-          </button>
-          <button type="button" onclick="switchBoardScreen('whiteboard')" class="px-3 py-1 rounded-full text-[11px] font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-ink-primary dark:text-neutral-200 shadow-sm hover:border-linkblue">
-            Live Whiteboard Canvas
-          </button>
-          <button type="button" onclick="switchBoardScreen('ops')" class="px-3 py-1 rounded-full text-[11px] font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-ink-primary dark:text-neutral-200 shadow-sm hover:border-linkblue">
-            Windows 11 OPS
-          </button>
-          <button type="button" onclick="switchBoardScreen('real')" class="px-3 py-1 rounded-full text-[11px] font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-ink-primary dark:text-neutral-200 shadow-sm hover:border-linkblue">
-            Real Boardroom Photo
-          </button>
+      <!-- APPLE-STYLE BENTO FEATURE GRID -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
+        <div class="bento-card rounded-2xl p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-linkblue mb-1" data-i18n="bento_1_k">4K Zero-Bonding</div>
+          <div class="text-[14px] sm:text-[15px] font-semibold text-ink-primary dark:text-white" data-i18n="bento_1_t">7H Anti-Glare Glass</div>
+          <div class="text-[12px] text-ink-secondary dark:text-neutral-400 mt-1" data-i18n="bento_1_d">Zero air-gap parallax with 40-point instant touch precision.</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-linkblue mb-1" data-i18n="bento_2_k">48MP AI Camera</div>
+          <div class="text-[14px] sm:text-[15px] font-semibold text-ink-primary dark:text-white" data-i18n="bento_2_t">8-Mic Voice Array</div>
+          <div class="text-[12px] text-ink-secondary dark:text-neutral-400 mt-1" data-i18n="bento_2_d">Auto-frames speakers across 10m boardrooms cleanly.</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-linkblue mb-1" data-i18n="bento_3_k">Dual OS Ready</div>
+          <div class="text-[14px] sm:text-[15px] font-semibold text-ink-primary dark:text-white" data-i18n="bento_3_t">Android 14 + Win 11</div>
+          <div class="text-[12px] text-ink-secondary dark:text-neutral-400 mt-1" data-i18n="bento_3_d">Instant switch between fast Android apps and full Intel OPS PC.</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-linkblue mb-1" data-i18n="bento_4_k">Wireless Cast</div>
+          <div class="text-[14px] sm:text-[15px] font-semibold text-ink-primary dark:text-white" data-i18n="bento_4_t">4-Screen Split View</div>
+          <div class="text-[12px] text-ink-secondary dark:text-neutral-400 mt-1" data-i18n="bento_4_d">AirPlay, Miracast, and 1-click USB-C / HDMI dongle cast.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 4. HERO 2: SYNDO STAND TV 32" ==================== -->
-  <section id="hero-stand" class="py-12 sm:py-20 px-4 sm:px-6 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
-    <div class="max-w-[1040px] mx-auto text-center">
-      <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-secondary dark:text-neutral-400 mb-2">32" 4K MOBILE SMART DISPLAY &bull; 6-HOUR BATTERY &bull; OMNI-WHEELS</p>
-      <h2 class="text-[30px] sm:text-[46px] lg:text-[54px] font-semibold text-ink-primary dark:text-white leading-[1.1] headline-tight">
-        Syndo Stand TV
-      </h2>
-      <p class="mt-2.5 text-[16px] sm:text-[20px] text-ink-secondary dark:text-neutral-400 font-normal max-w-[660px] mx-auto leading-snug subhead-tight">
-        Roll it anywhere. Rotate smoothly. Built-in battery and full touch agility.
-      </p>
-      <p class="mt-3 text-[14px] sm:text-[15px] text-ink-primary dark:text-neutral-200 font-medium">
-        From RM 2,999 (Online Direct) &bull; or RM 249.92/mo. for 12 mos.
-      </p>
+  <section id="hero-stand" class="py-14 sm:py-22 px-4 sm:px-6 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
+    <div class="max-w-[1040px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="text-center lg:text-left">
+          <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-linkblue mb-2" data-i18n="eyebrow_stand">32" 4K MOBILE SMART DISPLAY &bull; 6-HOUR BATTERY</p>
+          <h2 class="text-[30px] sm:text-[46px] font-semibold text-ink-primary dark:text-white leading-[1.08] headline-tight" data-i18n="h2_stand">
+            Syndo Stand TV
+          </h2>
+          <p class="mt-3 text-[16px] sm:text-[19px] text-ink-secondary dark:text-neutral-400 font-normal leading-snug subhead-tight" data-i18n="sub_stand">
+            Roll it anywhere. Rotate smoothly. Built-in 6-hour battery and full 4K capacitive touch agility.
+          </p>
+          <p class="mt-3.5 text-[15px] text-ink-primary dark:text-neutral-200 font-medium" data-i18n="price_stand">
+            RM 2,999 (Online Direct) &bull; or RM 249.92/mo. for 12 mos.
+          </p>
 
-      <div class="mt-5 flex items-center justify-center gap-4">
-        <a href="#shop-config" class="px-6 py-2.5 rounded-full bg-ink-primary dark:bg-white text-white dark:text-ink-primary hover:opacity-90 text-[14px] sm:text-[15px] font-medium transition-all">
-          Buy Stand TV
-        </a>
-        <button type="button" id="rotateStandBtn" class="px-5 py-2.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-ink-primary dark:text-white hover:border-linkblue text-[14px] font-medium transition-all flex items-center gap-2">
-          <span>🔄</span>
-          <span id="rotateBtnLabel">Rotate to Portrait (9:16)</span>
-        </button>
-      </div>
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#shop-config" onclick="quickSelectProd('stand-32')" class="px-6 py-2.5 rounded-full bg-ink-primary dark:bg-white text-white dark:text-ink-primary hover:opacity-90 text-[14px] font-medium transition-all" data-i18n="btn_buy_stand">
+              Buy Stand TV
+            </a>
+            <button type="button" id="rotateStandBtn" class="px-5 py-2.5 rounded-full border border-black/15 dark:border-white/20 bg-black/[0.03] dark:bg-white/[0.08] text-ink-primary dark:text-white hover:border-linkblue text-[14px] font-medium transition-all flex items-center gap-2">
+              <span>🔄</span>
+              <span id="rotateBtnLabel" data-i18n="btn_rotate">Rotate to Portrait (9:16)</span>
+            </button>
+          </div>
 
-      <!-- GEMINI'S EXACT STAND TV 3D PIVOT STAGE -->
-      <div class="mt-10 max-w-[420px] mx-auto select-none">
-        <div class="stand-pivot-stage">
-          <div class="stand-chassis" id="standChassis">
-            <div class="stand-glass-cutout">
-              <div class="stand-gyro-ui" id="standGyroUi">
-                <!-- TV Screen Content (Android Smart OS Launcher) -->
-                <div class="w-full h-full syndo-wallpaper p-2.5 flex flex-col justify-between text-white relative">
-                  <div class="flex justify-between items-center text-[8px] font-medium">
-                    <span>4:50</span>
-                    <span class="flex items-center gap-1">Wi-Fi 6 &bull; 🔋 98%</span>
+          <div class="mt-6 inline-flex p-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] gap-1">
+            <button type="button" onclick="switchStandView('os', this)" class="seg-pill active px-3.5 py-1 rounded-full text-[11px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="stand_tab_os">Interactive 3D Model</button>
+            <button type="button" onclick="switchStandView('photo', this)" class="seg-pill px-3.5 py-1 rounded-full text-[11px] font-medium text-ink-secondary dark:text-neutral-300 transition-all" data-i18n="stand_tab_photo">Real Lounge Photo</button>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Pivot Stage OR Real Photo -->
+        <div class="relative">
+          <!-- Interactive 3D Pivot View -->
+          <div id="standViewOS" class="max-w-[420px] mx-auto select-none">
+            <div class="stand-pivot-stage">
+              <div class="stand-chassis" id="standChassis">
+                <div class="stand-glass-cutout">
+                  <div class="stand-gyro-ui" id="standGyroUi">
+                    <div class="w-full h-full syndo-aurora p-3 flex flex-col justify-between text-white relative">
+                      <div class="flex justify-between items-center text-[8px] sm:text-[9px] font-medium text-white/85">
+                        <span>4:50 PM</span>
+                        <span class="flex items-center gap-1">Wi-Fi 6 &bull; 🔋 98%</span>
+                      </div>
+
+                      <div class="grid grid-cols-4 gap-2 my-auto px-1">
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-[10px] font-bold shadow">E</div>
+                          <span class="text-[6.5px] sm:text-[7.5px]">EShare</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-[10px] font-bold shadow">✦</div>
+                          <span class="text-[6.5px] sm:text-[7.5px]">Gemini</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-[10px] font-bold shadow">D+</div>
+                          <span class="text-[6.5px] sm:text-[7.5px]">Disney+</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center text-[10px] font-bold shadow">▶</div>
+                          <span class="text-[6.5px] sm:text-[7.5px]">YouTube</span>
+                        </div>
+                      </div>
+
+                      <div class="text-[7px] sm:text-[8px] text-center text-white/75 tracking-wide">
+                        Syndo AgileOS &bull; 32" 4K Capacitive Touch
+                      </div>
+                    </div>
                   </div>
-
-                  <!-- App Icons Grid -->
-                  <div class="grid grid-cols-4 gap-2 my-auto px-1">
-                    <div class="flex flex-col items-center gap-0.5">
-                      <div class="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center text-[10px] font-bold shadow">E</div>
-                      <span class="text-[6.5px] leading-tight">EShare</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-0.5">
-                      <div class="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center text-[10px] font-bold shadow">✦</div>
-                      <span class="text-[6.5px] leading-tight">Gemini</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-0.5">
-                      <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-[10px] font-bold shadow">D+</div>
-                      <span class="text-[6.5px] leading-tight">Disney+</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-0.5">
-                      <div class="w-7 h-7 rounded-lg bg-red-500 flex items-center justify-center text-[10px] font-bold shadow">▶</div>
-                      <span class="text-[6.5px] leading-tight">YT Kids</span>
-                    </div>
-                  </div>
-
-                  <div class="text-[7px] text-center opacity-80">
-                    Syndo AgileOS 13 Touch &bull; 4K Capacitive
-                  </div>
+                </div>
+                <div class="stand-chin-brand">
+                  <span class="text-[7.5px] font-bold tracking-[0.22em] text-neutral-500 uppercase">SYNDO</span>
                 </div>
               </div>
             </div>
 
-            <!-- Stand TV Chin Brand -->
-            <div class="stand-chin-brand">
-              <span class="text-[7.5px] font-bold tracking-[0.2em] text-neutral-500 uppercase">SYNDO</span>
+            <div class="w-[15px] h-[84px] stand-pole mx-auto -mt-5 z-0 rounded-sm"></div>
+            <div class="w-[164px] h-[22px] rounded-full stand-base-top mx-auto -mt-2 relative z-10"></div>
+            <div class="w-[210px] h-[14px] floor-shadow mx-auto -mt-1.5 rounded-full"></div>
+          </div>
+
+          <!-- Real Photo View -->
+          <div id="standViewPhoto" class="hidden max-w-[440px] mx-auto rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 shadow-xl">
+            <img src="assets/53771.jpg" alt="Syndo Stand TV 32 inch in real executive lounge" class="w-full h-[380px] object-cover" />
+            <div class="p-3 bg-studio-light dark:bg-neutral-900 text-[12px] text-center text-ink-secondary dark:text-neutral-300">
+              Real Customer Lounge Setup &bull; 5-Wheel Silent Base
             </div>
           </div>
         </div>
-
-        <!-- Heavy Brushed Pole and Circular Base -->
-        <div class="w-[16px] h-[90px] stand-pole mx-auto -mt-4 z-0 rounded-sm"></div>
-        <div class="w-[160px] h-[22px] rounded-full stand-base-top mx-auto -mt-2 shadow-md"></div>
       </div>
     </div>
   </section>
 
   <!-- ==================== 5. HERO 3: SMART DISPENSING AUTOMATION ==================== -->
-  <section id="hero-dispensing" class="py-12 sm:py-20 px-4 sm:px-6 bg-studio-light dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
-    <div class="max-w-[1040px] mx-auto text-center">
-      <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-secondary dark:text-neutral-400 mb-2">HEALTHCARE & PHARMACY AUTOMATION</p>
-      <h2 class="text-[30px] sm:text-[46px] lg:text-[54px] font-semibold text-ink-primary dark:text-white leading-[1.1] headline-tight">
-        Syndo Smart Dispensing
-      </h2>
-      <p class="mt-2.5 text-[16px] sm:text-[20px] text-ink-secondary dark:text-neutral-400 font-normal max-w-[680px] mx-auto leading-snug subhead-tight">
-        Zero-error optical tablet counting, automated vial packaging, and clinical PMS integration.
-      </p>
+  <section id="hero-dispensing" class="py-14 sm:py-22 px-4 sm:px-6 bg-studio-light dark:bg-[#08090D] border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
+    <div class="max-w-[1040px] mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-linkblue mb-2" data-i18n="eyebrow_disp">HEALTHCARE &amp; PHARMACY AUTOMATION</p>
+        <h2 class="text-[30px] sm:text-[44px] font-semibold text-ink-primary dark:text-white leading-[1.1] headline-tight" data-i18n="h2_disp">
+          Syndo Smart Dispensing
+        </h2>
+        <p class="mt-2.5 text-[16px] sm:text-[19px] text-ink-secondary dark:text-neutral-400 max-w-[660px] mx-auto subhead-tight" data-i18n="sub_disp">
+          Zero-error optical tablet counting, automated vial packaging, and clinical PMS integration.
+        </p>
+      </div>
 
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 text-left max-w-[900px] mx-auto">
-        <div class="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
-          <div class="text-linkblue text-[20px] mb-2 font-bold">99.99%</div>
-          <div class="text-[15px] font-semibold text-ink-primary dark:text-white mb-1">Optical Accuracy</div>
-          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed">
-            Multi-angle machine vision counts odd-shaped tablets, softgels, and translucent capsules without calibration drift.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bento-card rounded-2xl p-6">
+          <div class="text-linkblue text-[26px] font-bold tracking-tight mb-1">99.99%</div>
+          <div class="text-[16px] font-semibold text-ink-primary dark:text-white mb-1.5" data-i18n="disp_1_t">Optical Accuracy</div>
+          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed" data-i18n="disp_1_d">
+            High-speed machine vision counts odd-shaped tablets, softgels, and translucent capsules without calibration drift.
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
-          <div class="text-linkblue text-[20px] mb-2 font-bold">&lt; 3s</div>
-          <div class="text-[15px] font-semibold text-ink-primary dark:text-white mb-1">Per Prescription</div>
-          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed">
-            Dramatically reduces patient waiting times in retail pharmacies while eliminating human counting fatigue.
+        <div class="bento-card rounded-2xl p-6">
+          <div class="text-linkblue text-[26px] font-bold tracking-tight mb-1">&lt; 3 sec</div>
+          <div class="text-[16px] font-semibold text-ink-primary dark:text-white mb-1.5" data-i18n="disp_2_t">Per Prescription</div>
+          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed" data-i18n="disp_2_d">
+            Cuts patient wait times in Malaysian retail pharmacies and outpatient clinics while eliminating counting fatigue.
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
-          <div class="text-linkblue text-[20px] mb-2 font-bold">API Ready</div>
-          <div class="text-[15px] font-semibold text-ink-primary dark:text-white mb-1">HIS / PMS Sync</div>
-          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed">
-            Instant API handshake with leading Malaysian clinic management systems (Klinify, Plato, MediCloud).
+        <div class="bento-card rounded-2xl p-6">
+          <div class="text-linkblue text-[26px] font-bold tracking-tight mb-1">API Ready</div>
+          <div class="text-[16px] font-semibold text-ink-primary dark:text-white mb-1.5" data-i18n="disp_3_t">HIS / PMS Sync</div>
+          <div class="text-[13px] text-ink-secondary dark:text-neutral-400 leading-relaxed" data-i18n="disp_3_d">
+            Instant handshake with Klinify, Plato, and MediCloud for automated batch photo audit trails.
           </div>
         </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="https://wa.me/60123456789?text=Hi%20SyndoTech%2C%20I%20would%20like%20details%20on%20Syndo%20Smart%20Dispensing%20for%20our%20clinic%2Fpharmacy." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-ink-primary dark:bg-white text-white dark:text-ink-primary text-[14px] font-medium hover:opacity-90 transition-all" data-i18n="btn_disp_inquire">
+          Request Clinic / Pharmacy Demo &rsaquo;
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 6. REAL PROOF GALLERY ==================== -->
-  <section id="real-proof" class="py-12 sm:py-20 px-4 sm:px-6 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+  <!-- ==================== 6. REAL PROOF GALLERY (WITH LIGHTBOX) ==================== -->
+  <section id="real-proof" class="py-14 sm:py-22 px-4 sm:px-6 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
     <div class="max-w-[1040px] mx-auto">
       <div class="text-center mb-10">
-        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-secondary dark:text-neutral-400 mb-2">REAL HARDWARE &bull; LIVE INSTALLATIONS</p>
-        <h2 class="text-[28px] sm:text-[42px] font-semibold text-ink-primary dark:text-white leading-tight headline-tight">
+        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-secondary dark:text-neutral-400 mb-2" data-i18n="eyebrow_proof">REAL HARDWARE &bull; LIVE INSTALLATIONS</p>
+        <h2 class="text-[28px] sm:text-[40px] font-semibold text-ink-primary dark:text-white leading-tight headline-tight" data-i18n="h2_proof">
           Engineered for Excellence
         </h2>
-        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400 max-w-[600px] mx-auto">
-          Actual installations across Malaysian enterprises, healthcare centers, and executive offices.
+        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400 max-w-[600px] mx-auto" data-i18n="sub_proof">
+          Actual installations across Malaysian enterprises, healthcare centers, and factory calibration bays. Click any photo to enlarge.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/53778.jpg" alt="Syndo 75 Boardroom Installation" class="w-full h-48 object-cover" />
+        <button type="button" onclick="openLightbox('assets/53778.jpg', 'Syndo 75&quot; Interactive Board — Corporate Boardroom Installation')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/53778.jpg" alt="Syndo 75 Boardroom Installation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
           <div class="p-4">
             <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Syndo 75" Interactive Board</div>
             <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Corporate Boardroom Installation</div>
           </div>
-        </div>
+        </button>
 
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/53771.jpg" alt="Syndo Stand TV in Lounge" class="w-full h-48 object-cover" />
+        <button type="button" onclick="openLightbox('assets/53771.jpg', 'Syndo Stand TV 32&quot; — Executive Lounge Mobility')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/53771.jpg" alt="Syndo Stand TV in Lounge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
           <div class="p-4">
             <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Syndo Stand TV 32"</div>
             <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Executive Lounge Mobility</div>
           </div>
-        </div>
+        </button>
 
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/53769.jpg" alt="Rotated Portrait Screen" class="w-full h-48 object-cover" />
+        <button type="button" onclick="openLightbox('assets/53769.jpg', 'Portrait Launcher — EShare, Gemini & Note Suite')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/53769.jpg" alt="Rotated Portrait Screen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
           <div class="p-4">
             <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Portrait Launcher</div>
-            <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">EShare, Gemini & Note Suite</div>
+            <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">EShare, Gemini &amp; Note Suite</div>
           </div>
-        </div>
+        </button>
 
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/442570.jpg" alt="Factory QC & Wi-Fi Testing" class="w-full h-48 object-cover" />
+        <button type="button" onclick="openLightbox('assets/442570.jpg', 'Factory QC & Calibration — Dual-Band 5GHz Wi-Fi 6 Testing')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/442570.jpg" alt="Factory QC & Wi-Fi Testing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
           <div class="p-4">
-            <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Factory QC & Calibration</div>
+            <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Factory QC &amp; Calibration</div>
             <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Dual-Band 5GHz Wi-Fi 6 Testing</div>
           </div>
-        </div>
+        </button>
 
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/125950.jpg" alt="Official Syndo Brand Ribbon" class="w-full h-48 object-cover" />
+        <button type="button" onclick="openLightbox('assets/125950.jpg', 'Official Brand Mark — Syndo Interactive Displays Malaysia')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/125950.jpg" alt="Official Syndo Brand Ribbon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
           <div class="p-4">
             <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Official Brand Mark</div>
             <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Syndo Interactive Displays Malaysia</div>
           </div>
-        </div>
+        </button>
 
-        <div class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-sm">
-          <img src="assets/53779.jpg" alt="Design Identity Icons" class="w-full h-48 object-cover" />
-          <div class="p-4">
-            <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Design & OS Identity</div>
-            <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Contrast Icons & Bezel Engineering</div>
+        <button type="button" onclick="openLightbox('assets/53779.jpg', 'Design & OS Identity — Contrast Icons & Bezel Engineering')" class="bento-card rounded-2xl overflow-hidden text-left group">
+          <div class="overflow-hidden h-48">
+            <img src="assets/53779.jpg" alt="Design Identity Icons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           </div>
-        </div>
+          <div class="p-4">
+            <div class="text-[13px] font-semibold text-ink-primary dark:text-white">Design &amp; OS Identity</div>
+            <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mt-0.5">Contrast Icons &amp; Bezel Engineering</div>
+          </div>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- ==================== 7. TECH SPECS COMPARISON ==================== -->
-  <section id="specs-compare" class="py-12 sm:py-20 px-4 sm:px-6 bg-studio-light dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+  <section id="specs-compare" class="py-14 sm:py-22 px-4 sm:px-6 bg-studio-light dark:bg-[#08090D] border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
     <div class="max-w-[1040px] mx-auto">
       <div class="text-center mb-10">
-        <h2 class="text-[28px] sm:text-[40px] font-semibold text-ink-primary dark:text-white headline-tight">
+        <h2 class="text-[28px] sm:text-[40px] font-semibold text-ink-primary dark:text-white headline-tight" data-i18n="h2_specs">
           Tech Specs Comparison
         </h2>
-        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400">
+        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400" data-i18n="sub_specs">
           Find the right Syndo hardware for your space and workflow.
         </p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
-        <table class="w-full text-left text-[13px] border-collapse min-w-[620px]">
+      <div class="overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14151B] shadow-sm">
+        <table class="w-full text-left text-[13px] border-collapse min-w-[640px]">
           <thead>
-            <tr class="border-b border-neutral-200 dark:border-neutral-800 text-[11px] font-semibold uppercase text-ink-secondary dark:text-neutral-400">
+            <tr class="border-b border-black/10 dark:border-white/10 text-[11px] font-semibold uppercase text-ink-secondary dark:text-neutral-400">
               <th class="p-4">Feature</th>
               <th class="p-4">Syndo Board 65"</th>
               <th class="p-4">Syndo Board 75"</th>
@@ -637,19 +762,19 @@
               <th class="p-4">Syndo Stand TV 32"</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 text-ink-primary dark:text-neutral-200">
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-ink-primary dark:text-neutral-200">
             <tr>
               <td class="p-4 font-medium text-ink-secondary dark:text-neutral-400">Venue</td>
-              <td class="p-4">Meeting Room (6-12 pax)</td>
-              <td class="p-4">Boardroom (12-25 pax)</td>
-              <td class="p-4">Auditorium / Hall</td>
+              <td class="p-4">Meeting Room (6–12 pax)</td>
+              <td class="p-4">Boardroom (12–25 pax)</td>
+              <td class="p-4">Auditorium / Hall (25+ pax)</td>
               <td class="p-4">Mobile / Lounge / Office</td>
             </tr>
             <tr>
               <td class="p-4 font-medium text-ink-secondary dark:text-neutral-400">Display</td>
-              <td class="p-4">4K UHD (3840×2160)</td>
-              <td class="p-4">4K UHD (3840×2160)</td>
-              <td class="p-4">4K UHD (3840×2160)</td>
+              <td class="p-4">4K UHD (3840&times;2160)</td>
+              <td class="p-4">4K UHD (3840&times;2160)</td>
+              <td class="p-4">4K UHD (3840&times;2160)</td>
               <td class="p-4">4K Touch Capacitive</td>
             </tr>
             <tr>
@@ -677,7 +802,7 @@
               <td class="p-4 font-medium text-ink-secondary dark:text-neutral-400">Mobility</td>
               <td class="p-4">Wall Mount / Trolley</td>
               <td class="p-4">Wall Mount / Trolley</td>
-              <td class="p-4">Wall Mount / Cart</td>
+              <td class="p-4">Wall Mount / Heavy Cart</td>
               <td class="p-4">5-Wheel Base + 6Hr Battery</td>
             </tr>
             <tr>
@@ -693,124 +818,139 @@
     </div>
   </section>
 
-  <!-- ==================== 8. STORE CONFIGURATOR ==================== -->
-  <section id="shop-config" class="py-12 sm:py-20 px-4 sm:px-6 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
-    <div class="max-w-[880px] mx-auto">
-      <div class="text-center mb-8">
-        <h2 class="text-[28px] sm:text-[40px] font-semibold text-ink-primary dark:text-white headline-tight">
-          Customize Your Order
+  <!-- ==================== 8. STORE CONFIGURATOR (2-COLUMN APPLE BUY LAYOUT) ==================== -->
+  <section id="shop-config" class="py-14 sm:py-22 px-4 sm:px-6 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
+    <div class="max-w-[1040px] mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-[28px] sm:text-[40px] font-semibold text-ink-primary dark:text-white headline-tight" data-i18n="h2_cfg">
+          Configure Your Syndo
         </h2>
-        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400">
-          Direct factory pricing in Malaysian Ringgit (RM) with 0% installment math.
+        <p class="mt-2 text-[15px] text-ink-secondary dark:text-neutral-400" data-i18n="sub_cfg">
+          Direct factory pricing in Malaysian Ringgit (RM) with 0% installment &amp; LHDN e-Invoice support.
         </p>
       </div>
 
-      <div class="space-y-6">
-        <!-- Step 1: Base Product -->
-        <div>
-          <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
-            1. Select Hardware & Display Size
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="configProductGroup">
-            <button type="button" class="option-card selected rounded-2xl p-4 text-left" data-prod="board-65" data-name="Syndo Board 65\" 4K" data-price="5999">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-[14px]">Syndo Board 65" 4K</span>
-                <span class="text-linkblue font-bold text-[14px]">RM 5,999</span>
-              </div>
-              <div class="text-[12px] text-ink-secondary dark:text-neutral-400">Zero-Bonding &bull; Small-to-Mid Rooms</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="board-75" data-name="Syndo Board 75\" 4K" data-price="7999">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-[14px]">Syndo Board 75" 4K</span>
-                <span class="text-linkblue font-bold text-[14px]">RM 7,999</span>
-              </div>
-              <div class="text-[12px] text-ink-secondary dark:text-neutral-400">Zero-Bonding &bull; Standard Boardroom</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="board-86" data-name="Syndo Board 86\" 4K" data-price="10999">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-[14px]">Syndo Board 86" 4K</span>
-                <span class="text-linkblue font-bold text-[14px]">RM 10,999</span>
-              </div>
-              <div class="text-[12px] text-ink-secondary dark:text-neutral-400">Zero-Bonding &bull; Large Lecture Hall</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="stand-32" data-name="Syndo Stand TV 32\" 4K" data-price="2999">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-[14px]">Syndo Stand TV 32"</span>
-                <span class="text-linkblue font-bold text-[14px]">RM 2,999</span>
-              </div>
-              <div class="text-[12px] text-ink-secondary dark:text-neutral-400">Rotating 4K &bull; Wheeled Pole &bull; Battery</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2: Windows OPS Module -->
-        <div id="opsModuleSection">
-          <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
-            2. Windows OPS PC Module (Dual-OS)
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="configOpsGroup">
-            <button type="button" class="option-card selected rounded-2xl p-4 text-left" data-ops="none" data-name="Android 14 Native Only" data-price="0">
-              <div class="font-bold text-[13px] mb-1">Android 14 Native</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Whiteboard & Cast</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 0</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-ops="i5" data-name="Intel Core i5 (16GB RAM / 256GB SSD)" data-price="1200">
-              <div class="font-bold text-[13px] mb-1">Intel Core i5 OPS</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">16GB RAM &bull; Windows 11</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 1,200</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-ops="i7" data-name="Intel Core i7 (16GB RAM / 512GB SSD)" data-price="1800">
-              <div class="font-bold text-[13px] mb-1">Intel Core i7 OPS</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">16GB RAM &bull; 512GB SSD</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 1,800</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 3: Accessories -->
-        <div>
-          <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
-            3. Official Accessories
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="configAccGroup">
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="trolley" data-name="Heavy-Duty Mobile Trolley" data-price="450">
-              <div class="font-bold text-[13px] mb-1">Mobile Trolley</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Silent lockable casters</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 450</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="dongle" data-name="4K USB Wireless Cast Dongle" data-price="280">
-              <div class="font-bold text-[13px] mb-1">4K Cast Dongle</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">1-Click screen sharing</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 280</div>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="pens" data-name="Dual Smart Stylus Pack" data-price="180">
-              <div class="font-bold text-[13px] mb-1">Dual Stylus Pack</div>
-              <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Magnetic precision pens</div>
-              <div class="text-linkblue font-bold text-[13px]">+ RM 180</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Calculation Summary Box -->
-        <div class="p-6 rounded-2xl bg-studio-light dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Steps -->
+        <div class="lg:col-span-7 space-y-6">
           <div>
-            <div class="text-[28px] font-bold text-ink-primary dark:text-white" id="configTotalText">RM 5,999</div>
-            <div class="text-[12px] text-ink-secondary dark:text-neutral-400" id="configInstallmentText">or RM 499.92/mo. for 12 mos. (0% Installment)</div>
+            <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
+              1. Select Hardware &amp; Display Size
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="configProductGroup">
+              <button type="button" class="option-card selected rounded-2xl p-4 text-left" data-prod="board-65" data-name="Syndo Board 65&quot; 4K" data-price="5999">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="font-bold text-[14px]">Syndo Board 65" 4K</span>
+                  <span class="text-linkblue font-bold text-[14px]">RM 5,999</span>
+                </div>
+                <div class="text-[12px] text-ink-secondary dark:text-neutral-400">6–12 pax Meeting Room</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="board-75" data-name="Syndo Board 75&quot; 4K" data-price="7999">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="font-bold text-[14px]">Syndo Board 75" 4K</span>
+                  <span class="text-linkblue font-bold text-[14px]">RM 7,999</span>
+                </div>
+                <div class="text-[12px] text-ink-secondary dark:text-neutral-400">12–25 pax Boardroom</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="board-86" data-name="Syndo Board 86&quot; 4K" data-price="10999">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="font-bold text-[14px]">Syndo Board 86" 4K</span>
+                  <span class="text-linkblue font-bold text-[14px]">RM 10,999</span>
+                </div>
+                <div class="text-[12px] text-ink-secondary dark:text-neutral-400">25+ pax Auditorium &amp; Hall</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-prod="stand-32" data-name="Syndo Stand TV 32&quot; 4K" data-price="2999">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="font-bold text-[14px]">Syndo Stand TV 32"</span>
+                  <span class="text-linkblue font-bold text-[14px]">RM 2,999</span>
+                </div>
+                <div class="text-[12px] text-ink-secondary dark:text-neutral-400">Rotating 4K &bull; 6Hr Battery</div>
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-3 w-full sm:w-auto">
-            <button type="button" id="addToBagBtn" class="flex-1 sm:flex-none px-6 py-3 rounded-full bg-ink-primary dark:bg-white text-white dark:text-ink-primary hover:opacity-90 font-medium text-[14px] transition-all">
-              Add to Bag
-            </button>
-            <button type="button" id="printQuoteBtn" class="flex-1 sm:flex-none px-5 py-3 rounded-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-700 text-ink-primary dark:text-white font-medium text-[14px] hover:border-linkblue transition-all">
-              Save Quotation
-            </button>
+
+          <div id="opsModuleSection">
+            <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
+              2. Windows OPS PC Module (Dual-OS)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="configOpsGroup">
+              <button type="button" class="option-card selected rounded-2xl p-4 text-left" data-ops="none" data-name="Android 14 Native Only" data-price="0">
+                <div class="font-bold text-[13px] mb-1">Android 14 Native</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Whiteboard &amp; Cast</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 0</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-ops="i5" data-name="Intel Core i5 (16GB RAM / 256GB SSD)" data-price="1200">
+                <div class="font-bold text-[13px] mb-1">Intel Core i5 OPS</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">16GB RAM &bull; Win 11</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 1,200</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-ops="i7" data-name="Intel Core i7 (16GB RAM / 512GB SSD)" data-price="1800">
+                <div class="font-bold text-[13px] mb-1">Intel Core i7 OPS</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">16GB RAM &bull; 512GB SSD</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 1,800</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-bold uppercase tracking-wider text-ink-secondary dark:text-neutral-400 mb-3">
+              3. Official Accessories
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="configAccGroup">
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="trolley" data-name="Heavy-Duty Mobile Trolley" data-price="450">
+                <div class="font-bold text-[13px] mb-1">Mobile Trolley</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Silent lockable casters</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 450</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="dongle" data-name="4K USB Wireless Cast Dongle" data-price="280">
+                <div class="font-bold text-[13px] mb-1">4K Cast Dongle</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">1-Click screen sharing</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 280</div>
+              </button>
+
+              <button type="button" class="option-card rounded-2xl p-4 text-left" data-acc="pens" data-name="Dual Smart Stylus Pack" data-price="180">
+                <div class="font-bold text-[13px] mb-1">Dual Stylus Pack</div>
+                <div class="text-[11px] text-ink-secondary dark:text-neutral-400 mb-2">Magnetic precision pens</div>
+                <div class="text-linkblue font-bold text-[13px]">+ RM 180</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Summary Panel -->
+        <div class="lg:col-span-5 lg:sticky lg:top-20">
+          <div class="p-6 rounded-3xl bg-studio-light dark:bg-[#14151B] border border-black/10 dark:border-white/10 shadow-sm space-y-5">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-linkblue mb-1">Your Configuration</div>
+              <div class="text-[18px] font-semibold text-ink-primary dark:text-white" id="summaryProductName">Syndo Board 65" 4K</div>
+              <div class="text-[12px] text-ink-secondary dark:text-neutral-400 mt-1" id="summaryDetails">Android 14 Native Only</div>
+            </div>
+
+            <div class="border-t border-black/10 dark:border-white/10 pt-4">
+              <div class="text-[32px] font-bold tracking-tight text-ink-primary dark:text-white" id="configTotalText">RM 5,999</div>
+              <div class="text-[12px] text-ink-secondary dark:text-neutral-400" id="configInstallmentText">or RM 499.92/mo. for 12 mos. (0% Installment)</div>
+            </div>
+
+            <ul class="space-y-2 text-[12px] text-ink-secondary dark:text-neutral-300 border-t border-black/10 dark:border-white/10 pt-4">
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Free Nationwide Door-to-Door Delivery</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> 1-to-1 Hardware Swap Warranty</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> LHDN e-Invoice &amp; Corporate PO Ready</li>
+            </ul>
+
+            <div class="space-y-2.5 pt-2">
+              <button type="button" id="addToBagBtn" class="w-full py-3 rounded-full bg-linkblue hover:bg-[#0055b3] text-white font-medium text-[14px] shadow-sm transition-all">
+                Add to Bag
+              </button>
+              <button type="button" id="printQuoteBtn" class="w-full py-2.5 rounded-full border border-black/15 dark:border-white/20 bg-white dark:bg-white/5 text-ink-primary dark:text-white font-medium text-[13px] hover:border-linkblue transition-all">
+                Save Corporate Quotation (PDF)
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -819,17 +959,15 @@
 
   <!-- ==================== 9. SHOPPING BAG DRAWER ==================== -->
   <div id="bagDrawerOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-200">
-    <div id="bagDrawer" class="absolute top-0 right-0 bottom-0 w-full max-w-[400px] bg-white dark:bg-neutral-900 border-l border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 flex flex-col transform translate-x-full transition-transform duration-300">
-      <div class="flex items-center justify-between pb-4 border-b border-neutral-200 dark:border-neutral-800">
+    <div id="bagDrawer" class="absolute top-0 right-0 bottom-0 w-full max-w-[400px] bg-white dark:bg-[#14151B] border-l border-black/10 dark:border-white/10 shadow-2xl p-6 flex flex-col transform translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10">
         <h3 class="text-[17px] font-semibold text-ink-primary dark:text-white">Shopping Bag</h3>
-        <button type="button" id="bagCloseBtn" class="p-1 text-ink-secondary dark:text-neutral-400 hover:text-ink-primary dark:hover:text-white text-[20px]">&times;</button>
+        <button type="button" id="bagCloseBtn" class="p-1 text-ink-secondary dark:text-neutral-400 hover:text-ink-primary dark:hover:text-white text-[22px]">&times;</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto py-4 space-y-3" id="bagItemsContainer">
-        <!-- Rendered items go here -->
-      </div>
+      <div class="flex-1 overflow-y-auto py-4 space-y-3" id="bagItemsContainer"></div>
 
-      <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
+      <div class="pt-4 border-t border-black/10 dark:border-white/10 space-y-3">
         <div class="flex justify-between items-center text-[16px] font-bold text-ink-primary dark:text-white">
           <span>Total</span>
           <span id="bagTotalDisplay">RM 0</span>
@@ -837,14 +975,23 @@
         <button type="button" id="whatsappCheckoutBtn" class="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-medium text-[14px] flex items-center justify-center gap-2 shadow-sm transition-all">
           <span>💬 Order Directly via WhatsApp</span>
         </button>
-        <button type="button" onclick="window.print()" class="w-full py-2.5 rounded-full border border-neutral-300 dark:border-neutral-700 text-ink-secondary dark:text-neutral-300 hover:text-ink-primary dark:hover:text-white text-[13px] font-medium transition-all">
+        <button type="button" onclick="window.print()" class="w-full py-2.5 rounded-full border border-black/15 dark:border-white/20 text-ink-secondary dark:text-neutral-300 hover:text-ink-primary dark:hover:text-white text-[13px] font-medium transition-all">
           Generate Quotation PDF
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 10. PRINTABLE CORPORATE QUOTATION SHEET ==================== -->
+  <!-- ==================== 10. LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" class="absolute -top-10 right-0 text-white/80 hover:text-white text-[28px] leading-none">&times;</button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" />
+      <div id="lightboxCaption" class="mt-3 text-center text-white/90 text-[14px] font-medium"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 11. PRINTABLE CORPORATE QUOTATION SHEET ==================== -->
   <div id="printable-quote-sheet" class="hidden print:block p-8 bg-white text-black font-sans">
     <div class="flex justify-between items-start border-b-2 border-black pb-4 mb-6">
       <div>
@@ -854,7 +1001,6 @@
       </div>
       <div class="text-right">
         <div class="text-sm font-bold text-blue-600">OFFICIAL QUOTATION</div>
-        <div class="text-xs text-neutral-500">Date: 26-11-2026</div>
         <div class="text-xs text-neutral-500">Validity: 30 Days</div>
       </div>
     </div>
@@ -867,43 +1013,43 @@
       <span id="printQuoteTotal">RM 0</span>
     </div>
     <div class="mt-8 text-xs text-neutral-500 border-t pt-4">
-      Terms: Includes door-to-door nationwide delivery and scheduled on-site professional installation. 1-to-1 hardware swap warranty included.
+      Terms: Includes door-to-door nationwide delivery, scheduled on-site professional installation, and 1-to-1 hardware swap warranty.
     </div>
   </div>
 
-  <!-- ==================== 11. FOOTER ==================== -->
-  <footer class="bg-studio-light dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 py-10 px-4 sm:px-6 text-[12px] text-ink-secondary dark:text-neutral-400 transition-colors">
+  <!-- ==================== 12. FOOTER ==================== -->
+  <footer class="bg-studio-light dark:bg-[#08090D] border-t border-black/[0.06] dark:border-white/[0.08] py-12 px-4 sm:px-6 text-[12px] text-ink-secondary dark:text-neutral-400 transition-colors">
     <div class="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
       <div>
         <div class="font-bold text-ink-primary dark:text-white mb-2">SyndoTech Malaysia</div>
         <p class="leading-relaxed">
           Portland Assets (Malaysia) Sdn. Bhd. (202601004189)<br>
-          Official National Direct Distributor for Syndo Interactive Displays and Dispensing Systems.
+          Official National Direct Distributor for Syndo Interactive Displays and Smart Dispensing Systems.
         </p>
       </div>
       <div>
         <div class="font-bold text-ink-primary dark:text-white mb-2">Direct Product Lines</div>
-        <ul class="space-y-1">
+        <ul class="space-y-1.5">
           <li><a href="#hero-board" class="hover:underline">Syndo Interactive Board (65" / 75" / 86")</a></li>
           <li><a href="#hero-stand" class="hover:underline">Syndo Stand TV (32" Mobile Display)</a></li>
           <li><a href="#hero-dispensing" class="hover:underline">Syndo Smart Dispensing Solution</a></li>
         </ul>
       </div>
       <div>
-        <div class="font-bold text-ink-primary dark:text-white mb-2">Customer Care & Support</div>
+        <div class="font-bold text-ink-primary dark:text-white mb-2">Customer Care &amp; Support</div>
         <p class="leading-relaxed">
-          Sales & Inquiries: <a href="mailto:sales@syndotech.my" class="text-linkblue hover:underline">sales@syndotech.my</a><br>
-          WhatsApp: <a href="https://wa.me/60123456789" class="text-linkblue hover:underline">+60 12-345 6789</a><br>
+          Sales &amp; Inquiries: <a href="mailto:sales@syndotech.my" class="text-linkblue hover:underline">sales@syndotech.my</a><br>
+          WhatsApp: <a href="https://wa.me/60123456789" target="_blank" rel="noopener noreferrer" class="text-linkblue hover:underline">+60 12-345 6789</a><br>
           Mon - Fri: 9:00 AM - 6:00 PM
         </p>
       </div>
     </div>
-    <div class="max-w-[1040px] mx-auto pt-6 border-t border-neutral-200 dark:border-neutral-800 text-center">
+    <div class="max-w-[1040px] mx-auto pt-6 border-t border-black/[0.06] dark:border-white/[0.08] text-center">
       &copy; 2026 Portland Assets (Malaysia) Sdn. Bhd. &bull; SyndoTech. All rights reserved.
     </div>
   </footer>
 
-  <!-- ==================== 12. CLIENT JAVASCRIPT ==================== -->
+  <!-- ==================== 13. CLIENT JAVASCRIPT ==================== -->
   <script>
     // 1. Theme Management (Light / Dark)
     const htmlEl = document.documentElement;
@@ -916,7 +1062,7 @@
         htmlEl.classList.add('dark');
         htmlEl.classList.remove('light');
         themeIcon.textContent = '☀️';
-        if (themeMeta) themeMeta.setAttribute('content', '#0a0a0c');
+        if (themeMeta) themeMeta.setAttribute('content', '#000000');
         localStorage.setItem('syndo_theme', 'dark');
       } else {
         htmlEl.classList.remove('dark');
@@ -951,15 +1097,56 @@
         nav_dispensing: 'Smart Dispensing',
         nav_proof: 'Real Proof',
         nav_specs: 'Tech Specs',
-        nav_store: 'Store',
+        nav_store: 'Buy Direct',
+        ribbon_text: 'Official Malaysia Direct Store • Door-to-Door Nationwide Delivery • LHDN e-Invoice & 0% Installment Ready',
+        ribbon_link: 'Configure & Buy ›',
         eyebrow_board: '65" • 75" • 86" 4K UHD • ONLINE DIRECT',
         h1_board: 'Syndo Interactive Board',
-        sub_board: '4K Zero-Bonding Touch Display. Powered by Android 14.',
+        sub_board: 'Zero-Bonding 4K Touch Display. Powered by Android 14 & Intel OPS.',
         price_board: 'From RM 5,999 (Online Direct) • or RM 499.92/mo. for 12 mos.',
         btn_buy: 'Configure & Buy',
         compare_specs: 'Compare specs ›',
-        ribbon_text: 'Malaysia Online Direct Flagship • Door-to-Door Nationwide Delivery • Scheduled On-Site Installation',
-        ribbon_link: 'Order Online Direct ›',
+        pill_android: 'Android 14 OS',
+        pill_wb: 'Whiteboard',
+        pill_ops: 'Windows 11 OPS',
+        pill_real: 'Boardroom Photo',
+        bento_1_k: '4K Zero-Bonding',
+        bento_1_t: '7H Anti-Glare Glass',
+        bento_1_d: 'Zero air-gap parallax with 40-point instant touch precision.',
+        bento_2_k: '48MP AI Camera',
+        bento_2_t: '8-Mic Voice Array',
+        bento_2_d: 'Auto-frames speakers across 10m boardrooms cleanly.',
+        bento_3_k: 'Dual OS Ready',
+        bento_3_t: 'Android 14 + Win 11',
+        bento_3_d: 'Instant switch between fast Android apps and full Intel OPS PC.',
+        bento_4_k: 'Wireless Cast',
+        bento_4_t: '4-Screen Split View',
+        bento_4_d: 'AirPlay, Miracast, and 1-click USB-C / HDMI dongle cast.',
+        eyebrow_stand: '32" 4K MOBILE SMART DISPLAY • 6-HOUR BATTERY',
+        h2_stand: 'Syndo Stand TV',
+        sub_stand: 'Roll it anywhere. Rotate smoothly. Built-in 6-hour battery and full 4K capacitive touch agility.',
+        price_stand: 'RM 2,999 (Online Direct) • or RM 249.92/mo. for 12 mos.',
+        btn_buy_stand: 'Buy Stand TV',
+        btn_rotate: 'Rotate to Portrait (9:16)',
+        stand_tab_os: 'Interactive 3D Model',
+        stand_tab_photo: 'Real Lounge Photo',
+        eyebrow_disp: 'HEALTHCARE & PHARMACY AUTOMATION',
+        h2_disp: 'Syndo Smart Dispensing',
+        sub_disp: 'Zero-error optical tablet counting, automated vial packaging, and clinical PMS integration.',
+        disp_1_t: 'Optical Accuracy',
+        disp_1_d: 'High-speed machine vision counts odd-shaped tablets, softgels, and translucent capsules without calibration drift.',
+        disp_2_t: 'Per Prescription',
+        disp_2_d: 'Cuts patient wait times in Malaysian retail pharmacies and outpatient clinics while eliminating counting fatigue.',
+        disp_3_t: 'HIS / PMS Sync',
+        disp_3_d: 'Instant handshake with Klinify, Plato, and MediCloud for automated batch photo audit trails.',
+        btn_disp_inquire: 'Request Clinic / Pharmacy Demo ›',
+        eyebrow_proof: 'REAL HARDWARE • LIVE INSTALLATIONS',
+        h2_proof: 'Engineered for Excellence',
+        sub_proof: 'Actual installations across Malaysian enterprises, healthcare centers, and factory calibration bays. Click any photo to enlarge.',
+        h2_specs: 'Tech Specs Comparison',
+        sub_specs: 'Find the right Syndo hardware for your space and workflow.',
+        h2_cfg: 'Configure Your Syndo',
+        sub_cfg: 'Direct factory pricing in Malaysian Ringgit (RM) with 0% installment & LHDN e-Invoice support.',
         lang_switch_target: '中文'
       },
       zh: {
@@ -968,15 +1155,56 @@
         nav_dispensing: '智能调剂药机',
         nav_proof: '实机见证',
         nav_specs: '规格对比',
-        nav_store: '在线商城',
+        nav_store: '立即选购',
+        ribbon_text: '全马官方线上直销旗舰店 • 全国门到门配送 • 支持 LHDN 电子发票及 0% 免息分期',
+        ribbon_link: '立即选配 ›',
         eyebrow_board: '65寸 • 75寸 • 86寸 4K超清 • 官方线上直销',
         h1_board: 'Syndo 智能会议平板',
-        sub_board: '零贴合4K超清触控屏，安卓14强劲内核驱动。',
+        sub_board: '零贴合 4K 超清触控屏，原生安卓 14 与 Intel OPS 双系统驱动。',
         price_board: '直销起售价 RM 5,999 • 或 12期免息分期 每月 RM 499.92',
         btn_buy: '立即配置选购',
         compare_specs: '参数对比 ›',
-        ribbon_text: '全马官方线上直销旗舰店 • 全国门到门专送 • 预约上门专业安装',
-        ribbon_link: '直接在线选配 ›',
+        pill_android: '安卓 14 桌面',
+        pill_wb: '交互白板',
+        pill_ops: 'Win 11 双系统',
+        pill_real: '会议室实拍',
+        bento_1_k: '4K 零贴合工艺',
+        bento_1_t: '7H 防眩光钢化玻璃',
+        bento_1_d: '消除视差，支持 40 点超低延迟流畅触控书写。',
+        bento_2_k: '4800万 AI 镜头',
+        bento_2_t: '8 阵列拾音麦克风',
+        bento_2_d: '10米远场清晰拾音，发言人智能追踪取景。',
+        bento_3_k: '双系统自由切换',
+        bento_3_t: 'Android 14 + Win 11',
+        bento_3_d: '一键切换极速安卓应用与完整 Windows 办公主机。',
+        bento_4_k: '无线多屏投屏',
+        bento_4_t: '支持四分屏同屏对比',
+        bento_4_d: '兼容 AirPlay、Miracast 及一拍即投无线投屏器。',
+        eyebrow_stand: '32寸 4K 移动智显 • 内置 6 小时续航电池',
+        h2_stand: 'Syndo 随身移动屏',
+        sub_stand: '静音万向轮随心推移，横竖屏 90° 丝滑旋转，全贴合电容触控。',
+        price_stand: 'RM 2,999 (官方直销价) • 或 12期免息每月 RM 249.92',
+        btn_buy_stand: '选购随身屏',
+        btn_rotate: '旋转至竖屏 (9:16)',
+        stand_tab_os: '3D 交互模型',
+        stand_tab_photo: '客厅实景照片',
+        eyebrow_disp: '智慧医疗与药房自动化',
+        h2_disp: 'Syndo 智能调剂系统',
+        sub_disp: '零误差光电数药识别、自动化分装以及诊所 PMS 系统无缝对接。',
+        disp_1_t: '光电精准识别',
+        disp_1_d: '高速机器视觉精准计数异形片、软胶囊与透明胶囊，告别人工数药误差。',
+        disp_2_t: '极速配药',
+        disp_2_d: '单张处方调剂低于 3 秒，大幅缩短全马诊所与药房患者候药时间。',
+        disp_3_t: 'PMS 系统直连',
+        disp_3_d: '无缝对接 Klinify、Plato 及 MediCloud，自动记录配药批次照片审计。',
+        btn_disp_inquire: '预约诊所 / 药房演示 ›',
+        eyebrow_proof: '真实硬件 • 全马落地案例',
+        h2_proof: '匠心品质，眼见为实',
+        sub_proof: '来自马来西亚本地企业会议室、医疗中心与原厂校准车间实拍。点击可放大查看。',
+        h2_specs: '核心参数横向对比',
+        sub_specs: '根据您的会议室大小与使用场景，挑选最合适的 Syndo 设备。',
+        h2_cfg: '在线定制您的专属配置',
+        sub_cfg: '马来西亚官方源头直供价 (RM)，支持 12 期 0% 分期付款与公司电子发票。',
         lang_switch_target: 'EN'
       }
     };
@@ -992,11 +1220,16 @@
     });
 
     // 3. Interactive Board Screen Switcher
-    window.switchBoardScreen = function(mode) {
+    window.switchBoardScreen = function(mode, btnEl) {
       document.getElementById('boardModeAndroid').classList.add('hidden');
       document.getElementById('boardModeWhiteboard').classList.add('hidden');
       document.getElementById('boardModeOps').classList.add('hidden');
       document.getElementById('boardModeReal').classList.add('hidden');
+
+      if (btnEl) {
+        document.querySelectorAll('#boardModePills button').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
 
       if (mode === 'whiteboard') {
         document.getElementById('boardModeWhiteboard').classList.remove('hidden');
@@ -1013,15 +1246,15 @@
     // 4. Whiteboard Canvas Drawing Logic
     let canvasInited = false;
     let isDrawing = false;
-    let currentColor = '#000000';
+    let currentColor = '#1D1D1F';
     const canvas = document.getElementById('whiteboardCanvas');
     let ctx = null;
 
     function initCanvasOnce() {
       if (canvasInited) return;
       ctx = canvas.getContext('2d');
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      canvas.width = canvas.offsetWidth || 640;
+      canvas.height = canvas.offsetHeight || 360;
       ctx.lineWidth = 3;
       ctx.lineCap = 'round';
       ctx.strokeStyle = currentColor;
@@ -1032,21 +1265,18 @@
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         return { x: clientX - rect.left, y: clientY - rect.top };
       }
-
       function startDraw(e) {
         isDrawing = true;
         const pos = getPos(e);
         ctx.beginPath();
         ctx.moveTo(pos.x, pos.y);
       }
-
       function draw(e) {
         if (!isDrawing) return;
         const pos = getPos(e);
         ctx.lineTo(pos.x, pos.y);
         ctx.stroke();
       }
-
       function stopDraw() { isDrawing = false; }
 
       canvas.addEventListener('mousedown', startDraw);
@@ -1062,29 +1292,53 @@
       currentColor = col;
       if (ctx) ctx.strokeStyle = col;
     };
-
     window.clearCanvas = function() {
       if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
     };
 
-    // 5. Stand TV Physical Rotation
+    // 5. Stand TV Physical Rotation & View Switcher
     const standChassis = document.getElementById('standChassis');
     const rotateStandBtn = document.getElementById('rotateStandBtn');
     const rotateBtnLabel = document.getElementById('rotateBtnLabel');
     let isPortrait = false;
 
     rotateStandBtn.addEventListener('click', () => {
+      switchStandView('os');
       isPortrait = !isPortrait;
       if (isPortrait) {
         standChassis.classList.add('is-portrait');
-        rotateBtnLabel.textContent = 'Rotate to Landscape (16:9)';
+        rotateBtnLabel.textContent = currentLang === 'zh' ? '旋转至横屏 (16:9)' : 'Rotate to Landscape (16:9)';
       } else {
         standChassis.classList.remove('is-portrait');
-        rotateBtnLabel.textContent = 'Rotate to Portrait (9:16)';
+        rotateBtnLabel.textContent = currentLang === 'zh' ? '旋转至竖屏 (9:16)' : 'Rotate to Portrait (9:16)';
       }
     });
 
-    // 6. Configurator Calculation
+    window.switchStandView = function(view, btnEl) {
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      if (view === 'photo') {
+        document.getElementById('standViewOS').classList.add('hidden');
+        document.getElementById('standViewPhoto').classList.remove('hidden');
+      } else {
+        document.getElementById('standViewPhoto').classList.add('hidden');
+        document.getElementById('standViewOS').classList.remove('hidden');
+      }
+    };
+
+    // 6. Lightbox Modal
+    window.openLightbox = function(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    };
+    window.closeLightbox = function() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    };
+
+    // 7. Configurator Calculation
     const configState = {
       product: { name: 'Syndo Board 65" 4K', price: 5999 },
       ops: { name: 'Android 14 Native Only', price: 0 },
@@ -1095,13 +1349,23 @@
       let total = configState.product.price + configState.ops.price;
       configState.accessories.forEach(a => total += a.price);
 
+      document.getElementById('summaryProductName').textContent = configState.product.name;
+      const accNames = configState.accessories.map(a => a.name).join(', ');
+      let details = configState.ops.name;
+      if (accNames) details += ' • ' + accNames;
+      document.getElementById('summaryDetails').textContent = details;
+
       document.getElementById('configTotalText').textContent = 'RM ' + total.toLocaleString();
       const monthly = (total / 12).toFixed(2);
       document.getElementById('configInstallmentText').textContent = `or RM ${monthly}/mo. for 12 mos. (0% Installment)`;
       return total;
     }
 
-    // Product selection
+    window.quickSelectProd = function(prodKey) {
+      const btn = document.querySelector(`#configProductGroup button[data-prod="${prodKey}"]`);
+      if (btn) btn.click();
+    };
+
     document.querySelectorAll('#configProductGroup button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#configProductGroup button').forEach(b => b.classList.remove('selected'));
@@ -1121,7 +1385,6 @@
       });
     });
 
-    // OPS selection
     document.querySelectorAll('#configOpsGroup button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#configOpsGroup button').forEach(b => b.classList.remove('selected'));
@@ -1134,7 +1397,6 @@
       });
     });
 
-    // Accessory multi-selection
     document.querySelectorAll('#configAccGroup button').forEach(btn => {
       btn.addEventListener('click', () => {
         btn.classList.toggle('selected');
@@ -1149,7 +1411,7 @@
       });
     });
 
-    // 7. Shopping Bag Drawer
+    // 8. Shopping Bag Drawer
     const shoppingBag = [];
     const bagOverlay = document.getElementById('bagDrawerOverlay');
     const bagDrawer = document.getElementById('bagDrawer');
@@ -1193,7 +1455,7 @@
       shoppingBag.forEach((item, idx) => {
         sum += item.total;
         html += `
-          <div class="p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/50">
+          <div class="p-3 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.04]">
             <div class="flex justify-between items-start mb-1">
               <span class="font-bold text-[13px] text-ink-primary dark:text-white">${item.product.name}</span>
               <button type="button" onclick="removeBagItem(${idx})" class="text-red-500 text-[11px] font-semibold">Remove</button>
@@ -1225,7 +1487,7 @@
       openBag();
     });
 
-    // 8. WhatsApp Checkout Builder
+    // 9. WhatsApp Checkout Builder
     document.getElementById('whatsappCheckoutBtn').addEventListener('click', () => {
       let msg = `Hi SyndoTech Malaysia! I would like to place an Online Direct Order:\n\n`;
       let grandTotal = 0;
@@ -1254,7 +1516,7 @@
       window.open(`https://wa.me/60123456789?text=${encoded}`, '_blank', 'noopener,noreferrer');
     });
 
-    // 9. Quotation Sheet Generator
+    // 10. Quotation Sheet Generator
     document.getElementById('printQuoteBtn').addEventListener('click', () => {
       const total = updateConfigMath();
       let html = `<p class="font-bold mb-1">${configState.product.name} (RM ${configState.product.price.toLocaleString()})</p>`;
@@ -1269,6 +1531,7 @@
       window.print();
     });
 
+    refreshBagUI();
   </script>
 </body>
 </html>
